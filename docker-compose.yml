@@ -1,0 +1,107 @@
+# =============================================================================
+# Airline Operations Research Platform - Docker Compose
+# =============================================================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: airline-optimizer
+    image: airline-optimizer:latest
+    ports:
+      - "8501:8501"
+    environment:
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-demo-bucket}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GUROBI_LICENSE_FILE=${GUROBI_LICENSE_FILE:-}
+      - GRB_LICENSE_FILE=${GRB_LICENSE_FILE:-}
+      - DEMO_MODE=${DEMO_MODE:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - airline-network
+
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: airline-optimizer-dev
+    image: airline-optimizer:latest
+    ports:
+      - "8502:8501"
+      - "8888:8888"
+    environment:
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-demo-bucket}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DEMO_MODE=${DEMO_MODE:-false}
+      - LOG_LEVEL=DEBUG
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./tests:/app/tests
+      - ./examples:/app/examples
+      - ./notebooks:/app/notebooks
+      - ./logs:/app/logs
+    command: /bin/bash -c "pip install jupyter && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
+    profiles:
+      - dev
+    networks:
+      - airline-network
+
+networks:
+  airline-network:
+    driver: bridge
+
+# =============================================================================
+# Usage Instructions
+# =============================================================================
+#
+# 1. SETUP (First time):
+#    cp .env.example .env
+#    # Edit .env with your credentials
+#
+# 2. BUILD & RUN:
+#    docker-compose up --build
+#
+# 3. ACCESS:
+#    Dashboard: http://localhost:8501
+#
+# 4. STOP:
+#    docker-compose down
+#
+# 5. REBUILD (after code changes):
+#    docker-compose up --build
+#
+# 6. VIEW LOGS:
+#    docker-compose logs -f app
+#
+# 7. RUN IN BACKGROUND:
+#    docker-compose up -d
+#
+# 8. DEVELOPMENT MODE (with Jupyter):
+#    docker-compose --profile dev up dev
+#    Access Jupyter: http://localhost:8888
+#
+# 9. CLEAN UP EVERYTHING:
+#    docker-compose down -v
+#    docker system prune -a
+#
+# =============================================================================

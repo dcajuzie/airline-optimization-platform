@@ -1,0 +1,10 @@
+{
+  "problem_id": "test_small_001",
+  "problem_type": "fleet_assignment",
+  "horizon_days": 7,
+  "flights": 50,
+  "aircraft": 10,
+  "routes": 5,
+  "start_date": "2024-09-01",
+  "end_date": "2024-09-07"
+}

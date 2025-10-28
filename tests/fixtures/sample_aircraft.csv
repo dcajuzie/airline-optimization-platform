@@ -1,0 +1,6 @@
+Registration,Aircraft Type,Configuration,SeatingCapacity,NormalizedType,FuelBurn_kg_per_hr,A_Check_FH,C_Check_FH
+N001DAL,Boeing 737-800,Y162,162,Boeing 737-800,2600,600,6000
+N002DAL,Boeing 737-800,Y162,162,Boeing 737-800,2600,600,6000
+N003DAL,Airbus A320,Y150,150,Airbus A320,2500,600,6000
+N004DAL,Airbus A320,Y150,150,Airbus A320,2500,600,6000
+N005DAL,Boeing 737-800,Y162,162,Boeing 737-800,2600,600,6000

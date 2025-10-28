@@ -1,0 +1,6 @@
+Origin Airport,Destination Airport,Date,Flight Number,Tail Number,Scheduled departure time,Scheduled elapsed time (Minutes),Aircraft Type
+ATL,JFK,2024-09-01,DL1001,N001DAL,08:00,120,Boeing 737-800
+ATL,LAX,2024-09-01,DL1002,N002DAL,09:00,300,Boeing 737-800
+JFK,ATL,2024-09-01,DL1003,N003DAL,10:00,120,Airbus A320
+LAX,ORD,2024-09-01,DL1004,N004DAL,11:00,240,Airbus A320
+ORD,ATL,2024-09-01,DL1005,N005DAL,12:00,120,Boeing 737-800

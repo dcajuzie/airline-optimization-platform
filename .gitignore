@@ -1,0 +1,188 @@
+# =============================================================================
+# Airline Operations Research Platform - Git Ignore
+# =============================================================================
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+gurobi.lic
+*.lic
+
+# AWS Credentials
+.aws/
+credentials
+config
+
+# API Keys
+anthropic_key.txt
+openai_key.txt
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+test-results/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# =============================================================================
+# Data & Cache
+# =============================================================================
+data/raw/*
+data/processed/*
+data/cache/*
+data/solutions/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/cache/.gitkeep
+!data/solutions/.gitkeep
+!data/solutions/metadata.json
+
+# Large files
+*.csv
+*.parquet
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# Sample data exception (keep these)
+!tests/fixtures/*.csv
+!data/sample/*.csv
+
+# =============================================================================
+# IDEs
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+.idea_modules/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+# Logs
+# =============================================================================
+*.log
+logs/
+*.out
+*.err
+
+# =============================================================================
+# Operating System
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =============================================================================
+# Documentation Build
+# =============================================================================
+docs/_build/
+docs/.doctrees/
+site/
+
+# =============================================================================
+# Docker
+# =============================================================================
+*.dockerignore
+.docker/
+
+# =============================================================================
+# Temporary Files
+# =============================================================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# =============================================================================
+# Application Specific
+# =============================================================================
+# Optimization solutions (too large)
+solutions/*.json
+!solutions/metadata.json
+
+# Network graphs
+network_graphs/*.html
+network_graphs/*.png
+
+# Streamlit
+.streamlit/secrets.toml
